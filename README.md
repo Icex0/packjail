@@ -54,6 +54,43 @@ packjail is **containment, not malware detection**. It does not decide whether
 a package is good or bad; it limits what install scripts can touch and where
 they can connect.
 
+### Example attack flow
+
+```mermaid
+flowchart LR
+    A["Compromised npm package"] --> B["preinstall / postinstall runs"]
+    B --> C["Try to read credentials"]
+    B --> D["Try to download payload"]
+    B --> E["Try to contact cloud metadata"]
+    C --> F["Try to exfiltrate secrets"]
+    D --> F
+    E --> F
+    F --> G["Use stolen tokens to publish more malware"]
+
+    C -. blocked .-> C1["Real HOME, ~/.npmrc, ~/.ssh, cloud config not mounted"]
+    D -. blocked .-> D1["Only registry and explicitly allowed hosts are reachable"]
+    E -. blocked .-> E1["169.254.169.254 is unreachable"]
+    F -. blocked .-> F1["Attacker hosts are denied by the proxy"]
+    A -. often blocked first .-> A1["Default 48h package-age gate rejects fresh malicious releases"]
+
+    subgraph PackJail["packjail controls"]
+      A1
+      C1
+      D1
+      E1
+      F1
+    end
+
+    style A fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style B fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style C fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style D fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style E fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style F fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style G fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style PackJail fill:#0d1117,stroke:#1f6feb,color:#c9d1d9
+```
+
 ## Requirements
 
 | Platform | Requirement |
