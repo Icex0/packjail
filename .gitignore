@@ -1,0 +1,36 @@
+# Build output
+/packjail
+/packjail-*
+/dist/
+*.exe
+# Harness binary if someone runs `go build ./tests/reliability` from repo root
+/reliability
+
+# Test / coverage
+*.test
+*.out
+coverage.txt
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+
+# Claude Code local state
+.claude/
+
+# Internal planning / scratch (kept locally, not part of the project)
+PLAN.md
+
+# Reliability harness — local test scaffolding, not shipped
+/tests/
+
+# Packaging artifacts (e.g. tests.zip handed to a tester)
+*.zip
+*.tar.gz
+/si-fail
+/s-fail
