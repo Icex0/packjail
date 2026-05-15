@@ -10,7 +10,10 @@
   <a href="https://github.com/Icex0/packjail/issues">
     <img alt="GitHub issues" src="https://img.shields.io/github/issues/Icex0/packjail">
   </a>
-  <img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/Icex0/packjail">
+  <img alt="Go version" src="https://img.shields.io/badge/go-1.24.3-00ADD8">
+  <a href="LICENSE">
+    <img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Internal%20Use-blue">
+  </a>
   <img alt="Status" src="https://img.shields.io/badge/status-pre--release-orange">
 </p>
 
@@ -528,3 +531,12 @@ where install-time containment alone is insufficient.
   Yarn Classic `1.x` has no equivalent knob; packjail therefore blocks
   too-new range/tag resolutions instead of silently installing the fresh
   version.
+
+## License
+
+packjail is licensed under the [PolyForm Internal Use License 1.0.0](LICENSE).
+
+That means developers may use and modify packjail for their own or their
+company's internal business operations. It does not permit redistributing,
+bundling, sublicensing, or selling packjail as part of another product without
+a separate commercial license.
