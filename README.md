@@ -20,7 +20,7 @@
 packjail runs `npm`, `pnpm`, `yarn`, and `bun` installs inside a sandbox so
 package install scripts can do the work they need without getting broad access
 to your machine. It keeps package installs usable while making credential
-theft, surprise downloads, and network callbacks fail closed.
+theft, surprise downloads, and outbound callbacks to untrusted hosts fail.
 
 <p align="center">
   <img src="docs/assets/preview.svg" alt="packjail blocking a malicious install script" width="920">
@@ -536,7 +536,5 @@ where install-time containment alone is insufficient.
 
 packjail is licensed under the [PolyForm Internal Use License 1.0.0](LICENSE).
 
-That means developers may use and modify packjail for their own or their
-company's internal business operations. It does not permit redistributing,
-bundling, sublicensing, or selling packjail as part of another product without
-a separate commercial license.
+Internal business use is permitted. Redistribution, sublicensing, or inclusion
+in a distributed product requires a separate license.
