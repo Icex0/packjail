@@ -58,36 +58,41 @@ they can connect.
 
 ```mermaid
 flowchart LR
-    A["Compromised npm package"] --> B["preinstall / postinstall runs"]
-    B --> C["Try to read credentials"]
-    B --> D["Try to download payload"]
-    B --> E["Try to contact cloud metadata"]
-    C --> F["Try to exfiltrate secrets"]
-    D --> F
-    E --> F
-    F --> G["Use stolen tokens to publish more malware"]
+    A["Package request: latest / semver range / lockfile"] --> B{"Version newer than 48h?"}
+    B -->|yes, range or latest| B1["Fall back to newest eligible older version"]
+    B -->|yes, exact or lockfile| B2["Block install before scripts run"]
+    B -->|no| C["Install selected package"]
 
-    C -. blocked .-> C1["Real HOME, ~/.npmrc, ~/.ssh, cloud config not mounted"]
-    D -. blocked .-> D1["Only registry and explicitly allowed hosts are reachable"]
-    E -. blocked .-> E1["169.254.169.254 is unreachable"]
-    F -. blocked .-> F1["Attacker hosts are denied by the proxy"]
-    A -. often blocked first .-> A1["Default 48h package-age gate rejects fresh malicious releases"]
+    C --> D["preinstall / postinstall runs"]
+    D --> E["Try to read credentials"]
+    D --> F["Try to download second-stage payload"]
+    D --> G["Try to contact cloud metadata"]
+    D --> H["Try to publish more malware"]
+    D --> I["Try to exfiltrate secrets"]
+
+    E -. blocked .-> E1["Real HOME, ~/.npmrc, ~/.ssh, cloud config not mounted"]
+    F -. blocked .-> F1["Only registry and explicitly allowed hosts are reachable"]
+    G -. blocked .-> G1["169.254.169.254 is unreachable"]
+    H -. blocked by default .-> H1["No npm auth token is mounted or forwarded"]
+    I -. blocked .-> I1["Attacker hosts are denied by the proxy"]
 
     subgraph PackJail["packjail controls"]
-      A1
-      C1
-      D1
+      B1
+      B2
       E1
       F1
+      G1
+      H1
+      I1
     end
 
-    style A fill:#3d1f24,color:#fff,stroke:#ff7b72
-    style B fill:#3d1f24,color:#fff,stroke:#ff7b72
-    style C fill:#3d1f24,color:#fff,stroke:#ff7b72
     style D fill:#3d1f24,color:#fff,stroke:#ff7b72
     style E fill:#3d1f24,color:#fff,stroke:#ff7b72
     style F fill:#3d1f24,color:#fff,stroke:#ff7b72
     style G fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style H fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style I fill:#3d1f24,color:#fff,stroke:#ff7b72
+    style B fill:#1f2937,color:#fff,stroke:#9ca3af
     style PackJail fill:#0d1117,stroke:#1f6feb,color:#c9d1d9
 ```
 
