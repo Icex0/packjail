@@ -29,9 +29,8 @@ theft, surprise downloads, and outbound callbacks to untrusted hosts fail.
 What it does:
 
 - Sandboxes install commands for npm, pnpm, Yarn, and Bun.
-- Blocks access to files outside the project directory by default.
-- Gives install scripts a fresh temporary home directory instead of your real
-  `$HOME`.
+- Runs install scripts with project-only filesystem access and a temporary home
+  directory.
 - Denies network egress by default, except for built-in package registry hosts
   and hosts you explicitly allow.
 - Applies a 48-hour minimum package age gate by default; opt out per install
@@ -61,7 +60,12 @@ they can connect.
 | Linux    | `bubblewrap` (`bwrap`), install via your distro's package manager |
 | macOS    | `sandbox-exec` (ships with macOS) |
 | Windows  | WSL2 with packjail installed inside the distro |
-| Container backend | Docker or Podman, plus the proxy sidecar image (`docker.io/alpine/socat:latest` by default) |
+
+Optional container/runtime containment:
+
+| Feature | Requirement |
+|---------|-------------|
+| `--backend=container`, `packjail run`, `packjail dev`, `packjail shell` | Docker or Podman |
 
 Install the Linux sandbox dependency with your distro package manager:
 
@@ -479,6 +483,9 @@ where install-time containment alone is insufficient.
 
 ## Limitations
 
+<details>
+<summary>Show limitations and compatibility notes</summary>
+
 - **`~/.npmrc` is not mounted by default.** If your auth token lives
   there, either move the relevant lines into a project-local `.npmrc`,
   pass `--allow-user-npmrc`, or use `--allow-registry-auth` with
@@ -531,6 +538,8 @@ where install-time containment alone is insufficient.
   Yarn Classic `1.x` has no equivalent knob; packjail therefore blocks
   too-new range/tag resolutions instead of silently installing the fresh
   version.
+
+</details>
 
 ## License
 
