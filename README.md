@@ -102,7 +102,7 @@ flowchart LR
 |----------|-------------|
 | Linux    | `bubblewrap` (`bwrap`), install via your distro's package manager |
 | macOS    | `sandbox-exec` (ships with macOS) |
-| Windows  | WSL2 with packjail installed inside the distro |
+| Windows  | WSL2 with a default Linux distro and `bubblewrap` inside it |
 
 Optional container/runtime containment:
 
@@ -118,9 +118,17 @@ sudo dnf install bubblewrap        # Fedora
 sudo pacman -S bubblewrap          # Arch
 ```
 
-macOS already ships `sandbox-exec`. On Windows, install WSL2 with
-`wsl --install`, then install packjail inside the distro using the Linux
-instructions above. Without WSL2, packjail refuses to run.
+macOS already ships `sandbox-exec`. Windows uses the WSL2 backend: install
+Ubuntu with `wsl --install Ubuntu` and finish the distro's first-run setup.
+The PowerShell installer installs the Windows launcher and, when the default
+WSL distro is ready, also installs the Linux packjail binary inside WSL.
+Without WSL2, packjail refuses to run.
+
+On Windows, prefer keeping Node projects in the WSL filesystem, for example
+`~/project`, and run installs from WSL. Launching `packjail.exe` from
+PowerShell in a `C:\...` project is supported, but that project is mounted in
+WSL as `/mnt/c/...`; large package installs are slower there and can inherit
+Windows ACL quirks.
 
 To build from source: Go 1.22 or newer.
 
@@ -153,8 +161,9 @@ iex (iwr "https://github.com/Icex0/packjail/releases/download/v0.1.0/install-pac
 The Unix installer downloads `packjail-<os>-<arch>` and installs it to
 `/usr/local/bin` by default. Set `PACKJAIL_INSTALL_DIR` to install
 elsewhere. The PowerShell installer downloads `packjail-windows-<arch>.exe`,
-installs it under `%LOCALAPPDATA%\Programs\packjail`, and adds that
-directory to the current user's `PATH`.
+installs it under `%LOCALAPPDATA%\Programs\packjail`, adds that directory to
+the current user's `PATH`, and installs `packjail-linux-<arch>` into the
+default WSL distro when WSL is ready.
 
 After installation, run:
 
