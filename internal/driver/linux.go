@@ -52,6 +52,7 @@ func buildBwrapArgs(spec Spec) []string {
 		"--unshare-ipc",
 		"--unshare-uts",
 		"--unshare-cgroup-try",
+		"--cap-drop", "ALL",
 		"--proc", "/proc",
 		"--dev", "/dev",
 		"--tmpfs", "/tmp",

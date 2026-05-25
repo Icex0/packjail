@@ -23,7 +23,17 @@ func TestBuildBwrapArgsSecureNetworkRelay(t *testing.T) {
 	})
 
 	for _, want := range []string{
+		"--die-with-parent",
+		"--new-session",
+		"--unshare-user",
+		"--unshare-pid",
+		"--unshare-ipc",
+		"--unshare-uts",
+		"--unshare-cgroup-try",
+		"--cap-drop",
+		"ALL",
 		"--unshare-net",
+		"--clearenv",
 		"--ro-bind",
 		"/usr/local/bin/packjail",
 		"/packjail-helper",
